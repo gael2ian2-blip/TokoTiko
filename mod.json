@@ -1,0 +1,24 @@
+{
+    "geode": "6.2.0",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091"
+    },
+    "id": "gael7soy.tokotiko",
+    "name": "TokoTiko",
+    "version": "v1.0.0",
+    "developer": "Gael7Soy",
+    "description": "Clips verticales rapidos, memes y retos de Geometry Dash dentro del juego (ecosistema GeoPhone).",
+    "repository": "https://github.com",
+    "tags": [
+        "online",
+        "interface",
+        "content"
+    ],
+    "dependencies": {
+        "geode.node-ids": {
+            "version": ">=v1.0.0",
+            "importance": "required"
+        }
+    }
+}
