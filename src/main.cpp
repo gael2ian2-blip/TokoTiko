@@ -267,7 +267,7 @@ protected:
     void onPrev(CCObject*) { m_currentIndex--; this->showCurrentShort(); }
     void onNext(CCObject*) { m_currentIndex++; this->showCurrentShort(); }
 
-    void scrollWheel(float x, float y) override {
+        void scrollWheel(float x, float y) override {
         if (y < 0) this->onNext(nullptr);
         else if (y > 0) this->onPrev(nullptr);
     }
