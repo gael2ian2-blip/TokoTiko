@@ -274,8 +274,6 @@ protected:
     }
 #endif
 
-    }
-
     void onToggleLike(CCObject*) {
         if (m_shorts.empty()) return;
         std::string key = fmt::format("like_{}", m_shorts[m_currentIndex].id);
@@ -338,24 +336,29 @@ class $modify(TokoTikoMenuLayer, MenuLayer) {
     bool init() override {
         if (!MenuLayer::init()) return false;
 
-        if (auto bottomMenu = this->getChildByID("bottom-menu")) {
-            auto iconSpr = CCSprite::create("logo.png"_spr);
-            if (!iconSpr) {
-                iconSpr = CCSprite::createWithSpriteFrameName("GJ_playBtn2_001.png");
-                iconSpr->setScale(0.6f);
-            } else {
-                iconSpr->setScale(42.f / iconSpr->getContentSize().width);
-            }
+        auto winSize = CCDirector::sharedDirector()->getWinSize();
 
-            auto btn = CCMenuItemSpriteExtra::create(
-                iconSpr,
-                this,
-                menu_selector(TokoTikoMenuLayer::onOpenTokoTiko)
-            );
-            btn->setID("tokotiko-button"_spr);
-            bottomMenu->addChild(btn);
-            bottomMenu->updateLayout();
+        auto iconSpr = CCSprite::create("logo.png"_spr);
+        if (!iconSpr) {
+            iconSpr = CCSprite::createWithSpriteFrameName("GJ_playBtn2_001.png");
+            iconSpr->setScale(0.65f);
+        } else {
+            iconSpr->setScale(34.f / iconSpr->getContentSize().width);
         }
+
+        auto btn = CCMenuItemSpriteExtra::create(
+            iconSpr,
+            this,
+            menu_selector(TokoTikoMenuLayer::onOpenTokoTiko)
+        );
+        btn->setID("tokotiko-button"_spr);
+
+        auto customMenu = CCMenu::create();
+        customMenu->setID("tokotiko-menu"_spr);
+        customMenu->setPosition({winSize.width - 42.f, 108.f});
+        customMenu->addChild(btn);
+        this->addChild(customMenu, 100);
+
         return true;
     }
 
